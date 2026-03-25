@@ -11,20 +11,29 @@ def run_pipeline():
     # setup logging first
     setup_logger()
     logging.info("Pipeline started")
+    print("=" * 50)
+    print("SALES DATA PIPELINE EXECUTION START")
+    print("=" * 50)
 
     # extract
+    print("\n[1/5] Extracting data...")
     data = extract(RAW_FILE)
 
     # transform
+    print("\n[2/5] Transforming data...")
     clean = transform(data)
 
     # analyze
+    print("\n[3/5] Analyzing data...")
     analyze(clean)
 
     # load
+    print("\n[4/5] Loading data...")
     load(clean)
     load_to_db(clean)
 
+    print("\n[5/5] Pipeline complete!")
+    print("=" * 50)
     logging.info("Pipeline completed successfully")
 
 
